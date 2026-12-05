@@ -1,0 +1,9 @@
+{
+  "name": "switch-prep-dsa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test",
+    "new-problem": "bun run scripts/new-problem.ts"
+  }
+}
