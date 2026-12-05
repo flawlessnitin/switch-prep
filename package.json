@@ -1,0 +1,13 @@
+{
+  "name": "switch-prep",
+  "private": true,
+  "scripts": {
+    "today": "bun run scripts/today.ts",
+    "new-problem": "bun run dsa/scripts/new-problem.ts",
+    "test:dsa": "bun test dsa/lib",
+    "test:lld": "bun test lld-machine-coding"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5"
+  }
+}
