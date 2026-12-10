@@ -2,3 +2,6 @@ date,problem,pattern,difficulty,unaided(Y/N),revisit_on(+2d),second_attempt,conf
 12/02/26,contains-duplicate,arrays-hashing,,,12/04/26,,,
 12/05/26,two-sum,arrays-hashing,,,12/07/26,,,
 12/06/26,valid-anagram,arrays-hashing,,,12/08/26,,,
+2026-12-06,group-anagrams,arrays-hashing,,,2026-12-08,,,
+2026-12-08,top-k-frequent-elements,arrays-hashing,,,2026-12-10,,,
+2026-12-08,encode-and-decode-strings,arrays-hashing,,,2026-12-10,,,
