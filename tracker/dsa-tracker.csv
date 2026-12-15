@@ -5,3 +5,5 @@ date,problem,pattern,difficulty,unaided(Y/N),revisit_on(+2d),second_attempt,conf
 2026-12-06,group-anagrams,arrays-hashing,,,2026-12-08,,,
 2026-12-08,top-k-frequent-elements,arrays-hashing,,,2026-12-10,,,
 2026-12-08,encode-and-decode-strings,arrays-hashing,,,2026-12-10,,,
+2026-12-11,product-of-array-except-self,arrays-hashing,,,2026-12-13,,,
+2026-12-13,valid-sudoku,arrays-hashing,,,2026-12-15,,,
