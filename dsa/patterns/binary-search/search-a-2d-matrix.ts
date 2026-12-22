@@ -48,13 +48,15 @@ import { describe, expect, it } from "bun:test";
 
 export function searchMatrix(matrix: number[][], target: number): boolean {
   if (matrix.length === 0 || matrix[0].length === 0) return false;
+  let rowLength = matrix.length;
+  let colLength = matrix[0].length;
   let start = 0;
-  let end = matrix.length * matrix[0].length - 1;
+  let end = rowLength * colLength - 1;
   while(start <= end) {
     let mid = Math.floor(start + (end - start) / 2);
-    let row = Math.floor(mid / matrix[0].length);
-    let col = Math.floor(mid % matrix[0].length);
-    if(matrix[row][col] == target) {
+    let row = Math.floor(mid / colLength);
+    let col = mid % colLength;
+    if(matrix[row][col] === target) {
       return true;
     }
     if(matrix[row][col] > target) {
