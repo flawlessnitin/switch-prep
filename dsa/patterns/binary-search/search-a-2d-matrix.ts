@@ -24,10 +24,13 @@
  *   - -10000 <= matrix[i][j], target <= 10000
  *
  * Approach:
- *   - Double Binary Search: first binary search to find the candidate row,
- *     then binary search inside that row.
- *   - Flattened Binary Search: treat the m x n matrix as a sorted 1D array of
- *     length m * n, mapping `mid` to `row = Math.floor(mid / cols)`, `col = mid % cols`.
+ *   - Brute Force: Har row aur har column check karo -> O(m * n) time, O(1) space.
+ *   - Better (Current): Har row par ek-ek karke jaate hain (`for` loop `0` se `m - 1`),
+ *     aur har row ke andar Binary Search lagate hain -> O(m * log n) time, O(1) space.
+ *   - Optimal (Double Binary Search / Flattened Binary Search):
+ *     Pehle rows par Binary Search se sahi row dhundho (ya poori matrix ko 1D sorted array
+ *     maan kar ek hi Binary Search lagao: `row = Math.floor(mid / cols)`, `col = mid % cols`)
+ *     -> O(log(m * n)) time, O(1) space.
  *
  * Complexity:
  *   Time: O(log(m * n))
@@ -44,23 +47,20 @@
 import { describe, expect, it } from "bun:test";
 
 export function searchMatrix(matrix: number[][], target: number): boolean {
-  let m = matrix.length;
-  let result = false;
-  for (let i = 0; i < m; i++) {
-    let n = matrix[i].length;
-    let start = 0;
-    let end = n - 1;
-    while (start <= end) {
-      let mid = Math.floor(start + (end - start) / 2);
-      if (matrix[i][mid] === target) {
-        return true;
-      }
-
-      if (matrix[i][mid] > target) {
-        end = mid - 1;
-      } else {
-        start = mid + 1;
-      }
+  if (matrix.length === 0 || matrix[0].length === 0) return false;
+  let start = 0;
+  let end = matrix.length * matrix[0].length - 1;
+  while(start <= end) {
+    let mid = Math.floor(start + (end - start) / 2);
+    let row = Math.floor(mid / matrix[0].length);
+    let col = Math.floor(mid % matrix[0].length);
+    if(matrix[row][col] == target) {
+      return true;
+    }
+    if(matrix[row][col] > target) {
+      end = mid - 1;
+    } else {
+      start = mid + 1;
     }
   }
   return false;
